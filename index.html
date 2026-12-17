@@ -121,7 +121,7 @@ footer a{color:var(--maroon)}
 .topbar a:hover{transform:translateY(-2px)}
 .hero h1{font-size:clamp(38px,5.4vw,64px)}
 .replay-tag{background:var(--orange);color:#fff}
-.player{max-width:900px;margin:28px auto 0}
+.player{width:min(1240px,94vw);margin:32px 0 0;position:relative;left:50%;transform:translateX(-50%)}
 .placeholder{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;background:repeating-linear-gradient(135deg,#2a0d0d 0 18px,#1f0b0b 18px 36px);color:var(--butter);text-align:center;padding:20px}
 .placeholder .play{width:76px;height:76px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin:0 auto}
 .placeholder .play:after{content:"";margin-left:6px;border-left:24px solid var(--maroon);border-top:15px solid transparent;border-bottom:15px solid transparent}
@@ -171,14 +171,8 @@ src="https://www.facebook.com/tr?id=319959408553114&ev=PageView&noscript=1"
 
     <div class="player">
       <div class="frame">
-        <!-- REPLAY VIDEO: replace everything inside this .ratio div with your Vimeo embed code
-             (keep the outer <div class="ratio"> so it stays 16:9). -->
         <div class="ratio">
-          <div class="placeholder">
-            <div class="play"></div>
-            <strong class="cap">Replay coming soon</strong>
-            <span>Check back after the live masterclass</span>
-          </div>
+          <iframe src="https://player.vimeo.com/video/1247837832?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Uplevel Masterclass 18 November AM"></iframe>
         </div>
       </div>
     </div>
