@@ -158,9 +158,9 @@ src="https://www.facebook.com/tr?id=319959408553114&ev=PageView&noscript=1"
 <script>document.documentElement.className+=' rp-expired';</script>
 <style>#rp-expired{display:none}html.rp-expired body>*:not(#rp-expired){display:none!important}html.rp-expired #rp-expired{display:flex}
 #rp-expired .rp-book{width:100%;max-width:1000px;margin-top:28px;background:#F8F7F4;border-radius:22px;border:4px solid #E4EB4E;overflow:hidden}
-#rp-expired .calendly-inline-widget{min-width:300px;height:760px!important;min-height:760px}
-#rp-expired .calendly-inline-widget iframe{height:100%!important;min-height:760px}
-@media(max-width:700px){#rp-expired .calendly-inline-widget{height:1080px!important;min-height:1080px}#rp-expired .calendly-inline-widget iframe{min-height:1080px}}
+#rp-expired .calendly-inline-widget{min-width:300px;height:var(--cal-h,1100px)!important;min-height:0}
+#rp-expired .calendly-inline-widget iframe{height:100%!important;min-height:0}
+@media(max-width:700px){#rp-expired .calendly-inline-widget{height:var(--cal-h,1300px)!important}}
 </style>
 </head>
 <body>
@@ -179,6 +179,8 @@ src="https://www.facebook.com/tr?id=319959408553114&ev=PageView&noscript=1"
 </div>
 <script>
 (function(){var el=document.getElementById('rp-calendly');if(!el)return;var q=new URLSearchParams(location.search),u=new URL(el.getAttribute('data-url'));['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(q.get(k))u.searchParams.set(k,q.get(k));});if(!u.searchParams.get('utm_source'))u.searchParams.set('utm_source','masterclass-replay-expired');el.setAttribute('data-url',u.toString());})();
+/* Grow the booking box to Calendly's real content height so there's no inner scrolling */
+window.addEventListener('message',function(e){if(!/calendly\.com$/.test(new URL(e.origin).hostname))return;var d=e.data;if(d&&d.event==='calendly.page_height'&&d.payload&&d.payload.height){var h=parseInt(d.payload.height,10);if(h>300){var w=document.getElementById('rp-calendly');if(w)w.style.setProperty('--cal-h',(h+20)+'px');}}});
 </script>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 
